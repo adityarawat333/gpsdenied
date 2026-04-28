@@ -1,0 +1,32 @@
+# configs/default.yaml
+# All hyperparameters in one place — edit here instead of touching source code
+
+env:
+  num_obstacles: 5
+  randomise_obstacles: true
+  use_image_obs: false        # true → CNN + 8×8 depth image
+  world_size: 10.0
+  max_steps: 300
+
+training:
+  total_steps: 500000
+  num_envs: 4
+  n_steps: 512                # rollout length per env
+  batch_size: 128
+  n_epochs: 4
+  gamma: 0.99
+  lam: 0.95
+  lr: 0.0003
+  device: cpu                 # cpu | cuda | mps
+
+ppo:
+  clip_eps: 0.2
+  vf_coef: 0.5
+  ent_coef: 0.01
+  max_grad_norm: 0.5
+
+logging:
+  log_interval: 10
+  save_interval: 50
+  eval_episodes: 20
+  checkpoint_path: checkpoints/drone_ppo.pt
